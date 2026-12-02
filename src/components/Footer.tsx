@@ -129,7 +129,7 @@ export function Footer() {
                     })
                   }
                 >
-                  {WHATSAPP_GROUP.name} on WhatsApp
+                  Request: {WHATSAPP_GROUP.name} on WhatsApp
                 </a>
               </li>
             </ul>
