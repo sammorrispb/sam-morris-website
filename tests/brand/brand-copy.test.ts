@@ -195,25 +195,17 @@ describe("brand guardrails — pricing is single-sourced (no hard-coded $ in cop
   it("only coaching.ts contains literal dollar amounts", () => {
     const offenders = ALL_FILES.filter((f) => {
       const rel = path.relative(SRC, f);
-      if (ALLOW.has(rel)) return false;
       return PRICE_IN_COPY.test(readFileSync(f, "utf8"));
     }).map((f) => path.relative(SRC, f));
     expect(offenders, `Hard-coded prices found in: ${offenders.join(", ")}`).toEqual([]);
   });
 });
 
-describe("brand guardrails — WhatsApp group invites are single-sourced", () => {
-  // Both community groups live only in src/lib/constants.ts (WHATSAPP_GROUP =
-  // the adult Link & Dink MoCo room, NGA_WHATSAPP_GROUP = the youth
-  // cross-invite). A page that pastes an invite URL inline is how one of them
-  // ends up pointing at a dead or rotated link while the other still works.
+describe("brand guardrails — WhatsApp group requests", () => {
   const INVITE_URL = /chat\.whatsapp\.com/;
-  const ALLOW = new Set(["lib/constants.ts"]);
 
-  it("only constants.ts contains a chat.whatsapp.com URL", () => {
+  it("no site source contains a direct WhatsApp invite URL", () => {
     const offenders = ALL_FILES.filter((f) => {
-      const rel = path.relative(SRC, f);
-      if (ALLOW.has(rel)) return false;
       return INVITE_URL.test(readFileSync(f, "utf8"));
     }).map((f) => path.relative(SRC, f));
     expect(

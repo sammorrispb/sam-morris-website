@@ -48,7 +48,7 @@ export const CONTACT = {
 // players here know it by.
 export const WHATSAPP_GROUP = {
   name: "Sam Morris Pickleball",
-  href: "https://chat.whatsapp.com/LaRjBQT8O5p5aJS5vSAk0i?s=cl&p=i&mlu=2",
+  href: "https://nextgenpbacademy.com/community/whatsapp#adults",
 } as const;
 
 // The youth cross-invite. Sam coaches both sides; a parent who finds him here
@@ -56,7 +56,7 @@ export const WHATSAPP_GROUP = {
 // secondary weight everywhere — this is an adult-facing site.
 export const NGA_WHATSAPP_GROUP = {
   name: "Next Gen parents",
-  href: "https://chat.whatsapp.com/D298cbHYUZo53zdBkbafq8?s=cl&p=i&mlu=2",
+  href: "https://nextgenpbacademy.com/community/whatsapp#parents",
 } as const;
 
 // Request a private lesson — no public price; Sam reviews the request, confirms
