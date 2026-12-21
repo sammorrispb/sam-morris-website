@@ -1,4 +1,4 @@
-import { CONTACT, SERVICE_AREA, COACH_REQUEST_URL } from "./constants";
+import { CONTACT, SERVICE_AREA, GAME_ON_COACH_EMAIL } from "./constants";
 
 export function interestSlug(interest: string): string {
   return interest.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
@@ -56,7 +56,7 @@ Service area: ${SERVICE_AREA.shortDescription}. You arrange and pay for the cour
 
 Prefer Frederick? I also coach private lessons at The Pickl Park in Frederick, MD — just say so and we'll book there.
 
-Reply to this email or request a time at ${COACH_REQUEST_URL} and I'll confirm a slot.
+Reply to this email or email me at ${GAME_ON_COACH_EMAIL} to ask about availability at Game On.
 
 ${SIGN_OFF}`;
 }
@@ -75,7 +75,7 @@ To get this scheduled, reply with:
   • A couple of times that work for the group
   • Your preferred court / facility
 
-Reply to this email or request a time at ${COACH_REQUEST_URL} and I'll confirm a slot.
+Reply to this email or email me at ${GAME_ON_COACH_EMAIL} to ask about availability at Game On.
 
 ${SIGN_OFF}`;
 }
@@ -92,7 +92,7 @@ To get this on the calendar, reply with:
   • A couple of 2-hour windows that work
   • Your preferred court / facility
 
-Reply to this email or request a time at ${COACH_REQUEST_URL} and I'll confirm a slot within 24 hours.
+Reply to this email or email me at ${GAME_ON_COACH_EMAIL} to ask about availability at Game On.
 
 Service area: ${SERVICE_AREA.shortDescription}. You arrange and pay for the court; I bring the coaching and play in.
 
@@ -224,17 +224,6 @@ export function generateEmailDraft(
 // Drip sequence (steps 1-3, sent by src/lib/drip.ts via the follow-up cron)
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Mirrors coachRequestUrl() from src/lib/urls.ts. Duplicated here so the drip
-// copy has no import cycle back through the client-side URL helpers.
-function dripRequestUrl(step: number): string {
-  const url = new URL(COACH_REQUEST_URL);
-  url.searchParams.set("utm_source", "sammorrispb");
-  url.searchParams.set("utm_medium", "website");
-  url.searchParams.set("utm_campaign", "lesson_cta");
-  url.searchParams.set("utm_content", `drip_step${step}`);
-  return url.toString();
-}
-
 const COACHING_INTERESTS = new Set([
   "Private Lesson",
   "Group Lesson (2+)",
@@ -243,11 +232,11 @@ const COACHING_INTERESTS = new Set([
   "Competitive Play",
 ]);
 
-type DripCta = { kind: "request"; url: string } | { kind: "youth"; url: string } | { kind: "reply" };
+type DripCta = { kind: "request"; email: string } | { kind: "youth"; url: string } | { kind: "reply" };
 
-function dripCta(interest: string, step: number): DripCta {
+function dripCta(interest: string): DripCta {
   if (COACHING_INTERESTS.has(interest)) {
-    return { kind: "request", url: dripRequestUrl(step) };
+    return { kind: "request", email: GAME_ON_COACH_EMAIL };
   }
   if (interest === "Youth Programs") {
     return { kind: "youth", url: "https://nextgenpbacademy.com" };
@@ -266,13 +255,13 @@ export function generateDripEmail(
   name: string,
   unsubscribeUrl: string,
 ): { subject: string; body: string } {
-  const cta = dripCta(interest, step);
+  const cta = dripCta(interest);
   const unsubscribeLine = `Don't want these follow-ups? One click and I'll stop: ${unsubscribeUrl}`;
 
   if (step === 1) {
     const ctaBlock =
       cta.kind === "request"
-        ? `If you're still deciding, the easiest next step is a single 1-on-1 session. We get on court, I see where your game is, and you leave with a clear plan.\n\nRequest a time here: ${cta.url}\n\nOr just reply — happy to answer anything.`
+        ? `If you're still deciding, the easiest next step is a single 1-on-1 session. We get on court, I see where your game is, and you leave with a clear plan.\n\nEmail me at ${cta.email} to ask about available times at Game On.\n\nOr just reply — happy to answer anything.`
         : cta.kind === "youth"
           ? `If you're still deciding, take a look at the Next Gen Academy pathway — four levels and a clear picture of where your child fits:\n→ ${cta.url}\n\nOr just reply — happy to answer anything.`
           : `If anything was unclear — or you just want to talk it through — reply to this email and I'll point you to the right next step.`;
@@ -293,7 +282,7 @@ ${unsubscribeLine}`,
   if (step === 2) {
     const ctaBlock =
       cta.kind === "request"
-        ? `That's exactly what a first session finds. One hour on court and you leave knowing the two things to work on next. Players from brand-new to 5.0 have used it to stop guessing and start improving.\n\nRequest a slot here: ${cta.url}`
+        ? `That's exactly what a first session finds. One hour on court and you leave knowing the two things to work on next. Players from brand-new to 5.0 have used it to stop guessing and start improving.\n\nEmail me at ${cta.email} to ask about available times at Game On.`
         : cta.kind === "youth"
           ? `That's exactly why the Next Gen Academy places every player by level — so your child works on the right two things from day one:\n→ ${cta.url}`
           : `If you want help figuring out your two, reply to this email — I'll get you pointed at the right next step.`;
@@ -314,7 +303,7 @@ ${unsubscribeLine}`,
   // Step 3 — warm last touch; the door stays open.
   const ctaBlock =
     cta.kind === "request"
-      ? `Whenever you're ready to work on your game, the court will be here, and so will I. No pressure, no expiration.\n\nRequest a session anytime: ${cta.url}`
+      ? `Whenever you're ready to work on your game, the court will be here, and so will I. No pressure, no expiration.\n\nEmail me at ${cta.email} to ask about available times at Game On.`
       : cta.kind === "youth"
         ? `Whenever the timing works for your family, the Next Gen Academy door is open:\n→ ${cta.url}`
         : `Whenever the timing is right, just reply to this email — I'll pick it up from there.`;

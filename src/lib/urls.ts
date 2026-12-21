@@ -1,4 +1,4 @@
-import { COACH_REQUEST_URL, FREDERICK_VENUE } from "@/lib/constants";
+import { FREDERICK_VENUE } from "@/lib/constants";
 
 const MARKETING_REF = "sammorrispb";
 const UTM_SOURCE = "sammorrispb";
@@ -27,26 +27,6 @@ export function familySiteUrl(
   url.searchParams.set("utm_campaign", opts?.campaign ?? "family_reciprocal");
   url.searchParams.set("utm_content", opts?.content ?? `footer_${dest}`);
   url.searchParams.set("ref", familyMarketingRef(dest));
-  return url.toString();
-}
-
-/**
- * Stamp the private-lesson request link (COACH_REQUEST_URL, the one place the
- * host is written out) with UTM params so lesson requests attribute back to
- * the page/section that drove the click. In page content, render the link
- * through <LessonLink content="..."> rather than calling this directly.
- * `content` should be "<page>_<section>" (e.g. "home_hero"), matching the
- * page/section strings used in TrackedLink eventProps.
- *
- * Replaced coachBookingUrl()/the `eval_cta` campaign when the no-cost skill
- * evaluation offer was discontinued and its funnel retired (2026-08-24).
- */
-export function coachRequestUrl(content: string): string {
-  const url = new URL(COACH_REQUEST_URL);
-  url.searchParams.set("utm_source", UTM_SOURCE);
-  url.searchParams.set("utm_medium", "website");
-  url.searchParams.set("utm_campaign", "lesson_cta");
-  url.searchParams.set("utm_content", content);
   return url.toString();
 }
 

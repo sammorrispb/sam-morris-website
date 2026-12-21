@@ -2,7 +2,6 @@ import { PagePhoto } from "@/components/PagePhoto";
 import type { Metadata } from "next";
 import { AnimateOnScroll } from "@/components/AnimateOnScroll";
 import { BackToTop } from "@/components/BackToTop";
-import { LessonLink } from "@/components/LessonLink";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -57,7 +56,7 @@ const FAQS = [
   },
   {
     q: "What's the schedule?",
-    a: "New cohorts start on the first Saturday (Walter Johnson HS, Bethesda, 6:30-7:30 PM) and first Sunday (Gaithersburg HS, 6:30-7:30 PM) of each month, right after Coach Sam's drop-in sessions. Cohorts run 4 consecutive weekends from start. Email for the next start date.",
+    a: "Cohort signup is paused. No new start dates are posted.",
   },
   {
     q: "What if I miss a session?",
@@ -128,13 +127,6 @@ export default function CohortPage() {
                 entry included.
               </p>
               <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-                <LessonLink
-                  kind="cohort"
-                  wrapperClassName="flex flex-col items-stretch gap-2 sm:w-min"
-                  className="inline-flex items-center justify-center whitespace-nowrap font-heading font-semibold px-8 py-4 rounded-full btn-gradient text-base"
-                >
-                  Join the cohort pool →
-                </LessonLink>
                 <a
                   href="#how-it-works"
                   className="inline-flex items-center justify-center btn-outline font-heading font-semibold px-8 py-4 rounded-full text-base"
@@ -143,7 +135,7 @@ export default function CohortPage() {
                 </a>
               </div>
               <p className="text-text-muted text-sm mt-6">
-                Saturdays at Walter Johnson HS · Sundays at Gaithersburg HS · Cap 4 per cohort
+                Cohort signup is paused.
               </p>
             </div>
           </AnimateOnScroll>
@@ -211,16 +203,8 @@ export default function CohortPage() {
               <p className="text-accent-lime text-sm font-semibold mb-6">
                 One all-in price — training plus your tournament entry, bundled.
               </p>
-              <LessonLink
-                kind="cohort"
-                wrapperClassName="flex flex-col items-stretch gap-2 text-center"
-                className="inline-block w-full text-center font-heading font-semibold px-6 py-4 rounded-full btn-gradient text-base"
-              >
-                Join the cohort pool →
-              </LessonLink>
               <p className="text-text-muted text-xs mt-4 text-center">
-                Training plus tournament entry, one commitment. Sam confirms your
-                spot and sends an invoice once the cohort is set.
+                Cohort signup is paused.
               </p>
             </div>
           </div>
@@ -265,15 +249,8 @@ export default function CohortPage() {
             <span className="gradient-text-warm">Compete with a plan.</span>
           </h2>
           <p className="text-text-muted text-lg mb-8 max-w-xl mx-auto">
-            4 spots per cohort. New cohorts launch monthly. Reserve before the
-            roster closes.
+            4 spots per cohort. Signup is currently paused.
           </p>
-          <LessonLink
-            kind="cohort"
-            className="inline-flex items-center font-heading font-semibold px-8 py-4 rounded-full btn-gradient text-base"
-          >
-            Join the cohort pool →
-          </LessonLink>
         </div>
       </section>
     </>

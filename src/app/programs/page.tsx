@@ -100,7 +100,7 @@ export default function ProgramsPage() {
                 image: "/images/sam-portrait-with-paddle.jpg",
               },
               {
-                badge: "4-week series",
+                badge: "Signup paused",
                 title: "Training Cohorts",
                 desc: "4 players, 4 weeks, ends at a tournament. One all-in price.",
                 href: "/programs/cohort",
@@ -316,7 +316,6 @@ export default function ProgramsPage() {
                 </div>
 
                 <LessonLink
-                  newTab
                   wrapperClassName="flex flex-col items-stretch gap-2 text-center"
                   className="inline-block w-full text-center font-heading font-semibold px-6 py-3.5 rounded-full btn-gradient text-base"
                 >
@@ -387,7 +386,6 @@ export default function ProgramsPage() {
             you at the right format and confirm a time.
           </p>
           <LessonLink
-            content="programs_footer_cta"
             tracking={{ event: "cta_click", label: "Request a Lesson", page: "programs", section: "footer_cta" }}
             className="inline-flex items-center font-heading font-semibold px-8 py-4 rounded-full btn-gradient text-base"
           >

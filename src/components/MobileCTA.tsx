@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/funnelClient";
-import { coachRequestUrl } from "@/lib/urls";
+import { COACH_REQUEST_URL } from "@/lib/constants";
 
 export function MobileCTA() {
   const [visible, setVisible] = useState(true);
@@ -58,18 +58,18 @@ export function MobileCTA() {
           Call
         </a>
         <Link
-          href={coachRequestUrl("mobile_sticky_cta")}
+          href={COACH_REQUEST_URL}
           onClick={() =>
             trackEvent("cta_click", {
               label: "Request a Lesson",
               page: window.location.pathname,
               section: "mobile_sticky_cta",
-              destination: coachRequestUrl("mobile_sticky_cta"),
+              destination: COACH_REQUEST_URL,
             })
           }
           className="flex-1 flex items-center justify-center gap-2 rounded-full btn-gradient px-4 py-2.5 text-sm"
         >
-          Request a Lesson
+          Email About Lessons
         </Link>
       </div>
     </div>

@@ -368,7 +368,6 @@ export default function AboutPage() {
             Tell me what you want to work on and I&apos;ll build the session around it. No pressure, no pitch.
           </p>
           <LessonLink
-            newTab
             className="inline-flex items-center font-heading font-semibold px-8 py-4 rounded-full btn-gradient text-base"
           >
             Request a Lesson →

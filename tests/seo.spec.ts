@@ -23,7 +23,7 @@ import {
   COACH_REQUEST_URL,
   FREDERICK_VENUE,
   LESSON_HANDOFF_NOTE,
-  LESSON_REQUEST_HOST,
+  GAME_ON_COACH_EMAIL,
 } from "../src/lib/constants";
 
 const PORT = process.env.SEO_TEST_PORT
@@ -355,21 +355,32 @@ describe("coach relationships and preserved visitor journeys", () => {
     expect($("body").text()).toContain("The Pickl Park");
   });
 
-  it("coaching lesson links go straight to the request host and say so", async () => {
+  it("homepage header and footer direct lesson requests to email", async () => {
+    const res = await fetch(BASE);
+    expect(res.status).toBe(200);
+    const $ = cheerio.load(await res.text());
+    for (const surface of ["nav", "footer"]) {
+      const links = $(`${surface} a`).filter((_, el) => $(el).text().includes("Email About Lessons"));
+      expect(links.length, surface).toBeGreaterThan(0);
+      expect(links.toArray().every((el) => $(el).attr("href") === COACH_REQUEST_URL)).toBe(true);
+    }
+  });
+
+  it("coaching lesson links open an email draft and say so", async () => {
     const html = await (await fetch(`${BASE}/programs/coaching`)).text();
     const $ = cheerio.load(html);
     // The retired redirect host must be gone from the whole response: links,
     // visible copy and the FAQPage structured data alike.
     expect(html).not.toContain("coach.sammorrispb.com");
     const faq = jsonLdBlocks($).find((node) => node["@type"] === "FAQPage");
-    expect(JSON.stringify(faq)).toContain(`Request a lesson at ${LESSON_REQUEST_HOST} `);
+    expect(JSON.stringify(faq)).toContain(`Email ${GAME_ON_COACH_EMAIL} to ask about adult lessons at Game On.`);
     // Four in-body lesson buttons, each with its visible handoff line.
     const wrappers = $("[data-lesson-link]").toArray();
     expect(wrappers).toHaveLength(4);
     for (const el of wrappers) {
       const anchors = $(el).find("a").toArray();
       expect(anchors).toHaveLength(1);
-      expect(new URL($(anchors[0]).attr("href") ?? "").host).toBe(LESSON_REQUEST_HOST);
+      expect($(anchors[0]).attr("href")).toBe(COACH_REQUEST_URL);
       expect($(el).find("[data-lesson-handoff]").text()).toBe(LESSON_HANDOFF_NOTE);
     }
   });
@@ -411,6 +422,9 @@ describe("coach relationships and preserved visitor journeys", () => {
     const text = $("body").text().replace(/\s+/g, " ");
     expect(text).toMatch(/4 spots per cohort/i);
     expect(text).not.toMatch(/through august/i);
+    expect(text).toMatch(/cohort signup is paused/i);
+    expect($("a[href*='/cohorts/join']")).toHaveLength(0);
+    expect(text).not.toMatch(/join the cohort pool/i);
   });
 });
 
