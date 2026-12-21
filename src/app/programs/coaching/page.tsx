@@ -138,7 +138,6 @@ export default function CoachingPage() {
           </p>
           <div className="flex flex-col sm:flex-row sm:items-start gap-4">
             <LessonLink
-              newTab
               wrapperClassName="flex flex-col items-stretch gap-2 sm:w-min"
               className="inline-flex items-center justify-center whitespace-nowrap font-heading font-semibold px-7 py-3.5 rounded-full btn-gradient text-base"
             >
@@ -350,7 +349,6 @@ export default function CoachingPage() {
                 </li>
               </ol>
               <LessonLink
-                newTab
                 className="inline-flex items-center font-heading font-semibold px-8 py-4 rounded-full btn-gradient text-base"
               >
                 Request a Lesson →

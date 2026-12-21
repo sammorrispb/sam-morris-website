@@ -6,10 +6,10 @@ import {
   NAV_LINKS,
   SOCIAL_LINKS,
   CONTACT,
+  COACH_REQUEST_URL,
   WHATSAPP_GROUP,
 } from "@/lib/constants";
 import { trackEvent } from "@/lib/funnelClient";
-import { coachRequestUrl } from "@/lib/urls";
 import { CourtSwitcher } from "@/components/CourtSwitcher";
 
 export function Footer() {
@@ -44,18 +44,18 @@ export function Footer() {
               </p>
             </div>
             <Link
-              href={coachRequestUrl("footer_tagline_strip")}
+              href={COACH_REQUEST_URL}
               className="inline-flex items-center justify-center px-6 py-3 rounded-full btn-gradient text-sm whitespace-nowrap"
               onClick={() =>
                 trackEvent("cta_click", {
                   label: "Request a Lesson",
                   page: "footer",
                   section: "tagline_strip",
-                  destination: coachRequestUrl("footer_tagline_strip"),
+                  destination: COACH_REQUEST_URL,
                 })
               }
             >
-              Request a Lesson &rarr;
+              Email About Lessons &rarr;
             </Link>
           </div>
         </div>

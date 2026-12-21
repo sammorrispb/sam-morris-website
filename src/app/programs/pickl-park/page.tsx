@@ -346,7 +346,6 @@ export default function PicklParkPage() {
             </p>
             <div className="flex flex-col sm:flex-row sm:items-start gap-4 justify-center">
               <LessonLink
-                content="pickl_park_private"
                 wrapperClassName="flex flex-col items-stretch gap-2 sm:w-min"
                 className="inline-flex items-center justify-center whitespace-nowrap font-heading font-semibold px-8 py-4 rounded-full btn-gradient text-base"
               >

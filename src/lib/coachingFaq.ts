@@ -1,19 +1,18 @@
-import { LESSON_REQUEST_HOST } from "@/lib/constants";
-import { PRICING } from "@/lib/coaching";
+import { GAME_ON_COACH_EMAIL } from "@/lib/constants";
 
 /**
  * FAQ entries behind the FAQPage structured data on /programs/coaching.
  *
  * Kept out of the page file so the default test pass can assert on the exact
  * text search engines receive (a page.tsx may only export what Next allows).
- * The booking answer names the request host through LESSON_REQUEST_HOST: the
+ * The booking answer names the same email used by the lesson inquiry link: the
  * inline version had the host typed out and went stale when the request page
  * moved.
  */
 export const COACHING_FAQS: { question: string; answer: string }[] = [
   {
     question: "How do I book a private pickleball lesson?",
-    answer: `Request a lesson at ${LESSON_REQUEST_HOST} and Sam will confirm a time that works. Lessons are $${PRICING.lessonPerHourUsd}/hour for privates or groups up to 4 players, plus court fee.`,
+    answer: `Email ${GAME_ON_COACH_EMAIL} to ask about adult lessons at Game On. Sam will follow up about availability and options.`,
   },
   {
     question: "Do you offer group pickleball lessons?",

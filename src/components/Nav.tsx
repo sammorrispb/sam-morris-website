@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS } from "@/lib/constants";
-import { coachRequestUrl } from "@/lib/urls";
+import { COACH_REQUEST_URL, NAV_LINKS } from "@/lib/constants";
 import { SearchBar } from "@/components/SearchBar";
 import { trackEvent } from "@/lib/funnelClient";
 
@@ -73,18 +72,18 @@ export function Nav() {
           })}
           <SearchBar onOpenChange={(open) => { if (open) setMobileOpen(false); }} />
           <Link
-            href={coachRequestUrl("nav_header_cta")}
+            href={COACH_REQUEST_URL}
             className="px-5 py-2 rounded-full text-sm font-semibold btn-gradient"
             onClick={() =>
               trackEvent("cta_click", {
                 label: "Request a Lesson",
                 page: "nav",
                 section: "header_cta",
-                destination: coachRequestUrl("nav_header_cta"),
+                destination: COACH_REQUEST_URL,
               })
             }
           >
-            Request a Lesson
+            Email About Lessons
           </Link>
         </div>
 
@@ -154,19 +153,19 @@ export function Nav() {
                 );
               })}
               <Link
-                href={coachRequestUrl("nav_header_cta_mobile")}
+                href={COACH_REQUEST_URL}
                 className="px-5 py-3 rounded-full text-sm font-semibold text-center mt-2 btn-gradient"
                 onClick={() => {
                   trackEvent("cta_click", {
                     label: "Request a Lesson",
                     page: "nav",
                     section: "header_cta_mobile",
-                    destination: coachRequestUrl("nav_header_cta_mobile"),
+                    destination: COACH_REQUEST_URL,
                   });
                   setMobileOpen(false);
                 }}
               >
-                Request a Lesson
+                Email About Lessons
               </Link>
             </div>
           </div>
