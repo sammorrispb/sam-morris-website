@@ -10,6 +10,24 @@ const transport = nodemailer.createTransport({
 });
 
 describe("Nodemailer transport compatibility and recipient isolation", () => {
+  // GHSA-88gx-fmgj-xx9h: a second address must not turn an allowed
+  // domain into display text while retaining a different envelope recipient.
+  describe.each(["to", "cc", "bcc"] as const)("%s second-address rejection", (field) => {
+    it.each([
+      "<player@untrusted.example.invalid> <@approved.example.invalid",
+      "Player <player@untrusted.example.invalid> <copy@approved.example.invalid",
+      "Player <player@untrusted.example.invalid> <copy@approved.example.invalid>",
+    ])("rejects the ambiguous recipient %s", async (address) => {
+      const info = await transport.sendMail({
+        from: "coach@example.invalid",
+        [field]: address,
+        subject: "Synthetic second-address regression",
+        text: "Offline composition only.",
+      });
+      expect(info.envelope.to).toEqual([]);
+    });
+  });
+
   // GHSA-2g53-87p2-4qq8: preserve the domain a WHATWG/UTS-46
   // validator checked, including capital sigma before a numeric suffix.
   it.each(["to", "cc", "bcc"] as const)(
